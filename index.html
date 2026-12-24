@@ -1,0 +1,43 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manhunt Compass — плагин для Paper</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--acc:#e5484d;--g:#46c37b;--t:#e8eaf0;--m:#9aa3b2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}header{padding:80px 0 50px;text-align:center;background:radial-gradient(circle at 50% 0,#3a1417,transparent 60%)}
+h1{font-size:3rem;margin:0}h1 span{color:var(--acc)}p.s{color:var(--m);font-size:1.15rem;max-width:640px;margin:14px auto}
+.b{display:inline-block;margin:6px;padding:12px 24px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}.b.o{background:none;border:1px solid var(--m)}
+section{padding:36px 0}h2{border-left:4px solid var(--acc);padding-left:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.c{background:var(--card);padding:18px;border-radius:12px}.c h3{margin:0 0 6px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}td,th{padding:10px 14px;text-align:left;border-bottom:1px solid #262a33}code,pre{background:#0b0d11;color:#ffb4b6;border-radius:6px}code{padding:2px 6px}pre{padding:16px;overflow:auto;color:#cfe}
+footer{padding:40px 0;text-align:center;color:var(--m)}
+</style></head><body>
+<header><div class="w"><h1>Manhunt <span>Compass</span></h1>
+<p class="s">Полноценная система Manhunt для Paper 1.21+: несколько охотников и бегунов, умный компас, портальное отслеживание и управление матчем одной командой <code>/mh</code>.</p>
+<a class="b" href="ManhuntCompass-1.0.0.jar">Скачать .jar</a><a class="b o" href="#install">Установка</a></div></header>
+<div class="w">
+<section><h2>Возможности</h2><div class="g">
+<div class="c"><h3>🧭 Один компас на охотника</h3>ПКМ — следующая цель, Shift+ПКМ — предыдущая. Расстояние и измерение в лоре и Action Bar.</div>
+<div class="c"><h3>🌐 Между измерениями</h3>Overworld, Nether и End: компас ведёт к порталу, который использовал бегун. Нет данных — честное сообщение, а не ложное направление.</div>
+<div class="c"><h3>🔒 Защита предмета</h3>Метка в PersistentDataContainer: нельзя выбросить, положить в контейнер, воронку или крафт. Не теряется при смерти.</div>
+<div class="c"><h3>🔁 Жизненный цикл</h3>WAITING → COUNTDOWN → HEADSTART → RUNNING → PAUSED → FINISHED. Пауза и автопауза после рестарта.</div>
+<div class="c"><h3>📡 Отключения</h3>Бегун получает 120 секунд на возврат, иначе выбывает. Роль охотника сохраняется.</div>
+<div class="c"><h3>⚙️ Конфигурация</h3>config.yml и messages.yml, права для LuckPerms.</div></div></section>
+<section><h2>Команды</h2><table><tr><th>Команда</th><th>Действие</th></tr>
+<tr><td><code>/mh join hunter|runner</code></td><td>Вступить в команду</td></tr>
+<tr><td><code>/mh status</code> · <code>/mh teams</code></td><td>Состояние и составы</td></tr>
+<tr><td><code>/mh target next|prev|ник</code></td><td>Сменить цель компаса</td></tr>
+<tr><td><code>/mh team hunter|runner add|remove ник</code></td><td>Управление составом (админ)</td></tr>
+<tr><td><code>/mh start [фора]</code> · <code>pause</code> · <code>resume</code> · <code>stop</code></td><td>Управление матчем</td></tr>
+<tr><td><code>/mh eliminate|revive ник</code> · <code>/mh end hunters|runners</code></td><td>Ручное вмешательство</td></tr>
+<tr><td><code>/mh reset [confirm]</code> · <code>/mh reload</code></td><td>Сброс (с подтверждением) и перезагрузка</td></tr>
+<tr><td><code>/mh compass give|remove|giveall|status</code></td><td>Администрирование компасов</td></tr></table></section>
+<section><h2>Права</h2><table><tr><th>Permission</th><th>По умолчанию</th></tr>
+<tr><td><code>manhunt.play</code>, <code>manhunt.join</code>, <code>manhunt.info</code>, <code>manhunt.compass.use</code></td><td>все</td></tr>
+<tr><td><code>manhunt.manage</code>, <code>manhunt.compass.admin</code>, <code>manhunt.bypass</code>, <code>manhunt.admin</code></td><td>op</td></tr></table></section>
+<section id="install"><h2>Установка</h2><ol><li>Paper 1.21.4+ и Java 21.</li><li>Положите <code>ManhuntCompass-1.0.0.jar</code> в <code>plugins/</code>.</li><li>Перезапустите сервер.</li><li>Админ: <code>/mh team hunter add Alex</code>, <code>/mh team runner add Notch</code>, <code>/mh start</code>.</li></ol>
+<pre>game:
+  headstart-seconds: 30
+  countdown-seconds: 5
+  runner-lives: 1
+  disconnect-grace-seconds: 120</pre></section></div>
+<footer>Manhunt Compass v1.0.0 · Paper 1.21+</footer></body></html>
