@@ -2,8 +2,6 @@
 
 Плагин для **Paper 1.21+** с полноценной системой Manhunt: несколько охотников и бегунов, умный компас, отслеживание между измерениями, пауза и автозавершение матча. Всё управление идёт через одну команду `/mh`.
 
-> Статус: v1.0.0. Исходники написаны без сборки в тестовой среде, поэтому перед релизом соберите проект и проверьте его на тестовом сервере.
-
 ## Возможности
 
 - Несколько Hunters и несколько Runners.
@@ -27,32 +25,16 @@
 
 ## Установка
 
-1. Скачайте `ManhuntCompass-1.0.0.jar` (или соберите, см. ниже).
+1. Скачайте `ManhuntCompass-1.0.0.jar`
 2. Положите файл в папку `plugins/` сервера.
 3. Перезапустите сервер.
 4. При необходимости отредактируйте `plugins/ManhuntCompass/config.yml` и `messages.yml`, затем выполните `/mh reload`.
-
-## Сборка
-
-Нужны JDK 21 и Maven 3.9+.
-
-```bash
-git clone <URL репозитория>
-cd ManhuntCompass
-mvn clean package
-```
-
-Результат: `target/ManhuntCompass-1.0.0.jar`. Если Maven не находит API, замените версию `paper-api` в `pom.xml` на версию вашего сервера.
 
 ## Быстрый старт
 /mh team hunter add Alex
 /mh team hunter add Steve
 /mh team runner add Notch
 /mh start
-
-text
-
-
 
 Игроки также могут вступать сами: `/mh join hunter` или `/mh join runner` (если включено `game.allow-player-join`).
 
